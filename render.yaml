@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: madrid-housing-api
+    runtime: python
+    buildCommand: pip install -r requirements-backend.txt
+    startCommand: uvicorn src.api.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://madrid-housing-frontend.onrender.com
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+
+  - type: web
+    name: madrid-housing-frontend
+    runtime: docker
+    dockerfilePath: Dockerfile.frontend
+    envVars:
+      - key: PORT
+        value: "80"

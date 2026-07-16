@@ -1,0 +1,830 @@
+/* === GRIDS DE CONTENIDO === */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+/* === CARDS === */
+.card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.card:last-child {
+    margin-bottom: 0;
+}
+
+/* === SECTION LABEL === */
+.section-label {
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--text-hint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* === INPUTS Y SELECTS === */
+.field-group {
+    margin-bottom: 12px;
+}
+
+.field-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+    display: block;
+}
+
+.field-input,
+.field-select {
+    width: 100%;
+    height: 34px;
+    background: var(--bg-surface);
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    padding: 0 10px;
+    font-size: 13px;
+    color: var(--text-dark);
+    outline: none;
+    appearance: none;
+}
+
+.field-input:focus,
+.field-select:focus {
+    border-color: var(--blue-mid);
+    box-shadow: 0 0 0 2px var(--blue-bg);
+}
+
+.field-info {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 6px 10px;
+    background: var(--bg-surface);
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+}
+
+/* === BOTONES === */
+.btn-primary {
+    background: var(--navy-mid);
+    color: var(--bg-white);
+    border: none;
+    border-radius: 6px;
+    height: 40px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.btn-primary:hover {
+    background: var(--blue-primary);
+}
+
+.btn-primary:disabled {
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: var(--bg-surface);
+    color: var(--text-dark);
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    height: 34px;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 14px;
+}
+
+.btn-secondary:hover {
+    border-color: var(--blue-light);
+    color: var(--blue-primary);
+}
+
+.btn-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+/* === AMENIDADES === */
+.amenidades-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.amenidad-tag {
+    background: var(--bg-surface);
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.amenidad-tag.on {
+    background: var(--blue-bg);
+    border-color: var(--blue-light);
+    color: var(--blue-primary);
+}
+
+.amenidad-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+}
+
+.amenidad-tag.on .amenidad-dot {
+    background: var(--blue-primary);
+}
+
+/* === MAPA === */
+.mapa-container {
+    border-radius: 8px;
+    overflow: hidden;
+    height: 220px;
+    border: 0.5px solid var(--border);
+    margin-bottom: 8px;
+}
+
+.mapa-coords {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+/* === RESULTADO DE PREDICCION === */
+.precio-display {
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 0.5px solid var(--border);
+    margin-bottom: 16px;
+}
+
+.precio-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.precio-valor {
+    font-weight: 700;
+    font-size: 40px;
+    color: var(--navy-mid);
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+.precio-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+/* === METRIC CARDS (3 en fila) === */
+.metric-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.metric-card {
+    background: var(--bg-surface);
+    border-radius: 8px;
+    padding: 14px 16px;
+    text-align: center;
+}
+
+.metric-card-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+.metric-card-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* === BADGES === */
+.badge-modelo {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green-bg);
+    color: var(--green-text);
+    border: 1px solid var(--green-border);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 10px;
+}
+
+.badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--green-dark);
+    flex-shrink: 0;
+}
+
+.badge-center {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+/* === INFO BOX === */
+.info-box {
+    background: var(--blue-bg);
+    border: 0.5px solid var(--blue-light);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: var(--blue-primary);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.info-box-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* === METRICAS TAB MODELO === */
+.metrica-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 0.5px solid var(--border);
+}
+
+.metrica-row:last-child {
+    border-bottom: none;
+}
+
+.metrica-nombre {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.metrica-barra-wrap {
+    margin-top: 6px;
+    height: 4px;
+    background: var(--bg-surface);
+    border-radius: 2px;
+    width: 120px;
+}
+
+.metrica-barra {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--green-dark);
+}
+
+.metrica-valor {
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.metrica-valor.verde {
+    color: var(--green-dark);
+}
+
+.metrica-valor.ambar {
+    color: var(--amber-text);
+}
+
+.metrica-dataset {
+    font-size: 13px;
+    color: var(--text-dark);
+    text-align: right;
+}
+
+.metrica-dataset-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* === FEATURE IMPORTANCE === */
+.importance-chart {
+    margin-top: 8px;
+}
+
+.importance-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.importance-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    width: 140px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.importance-track {
+    flex: 1;
+    height: 20px;
+    background: var(--bg-surface);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.importance-fill {
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+}
+
+.importance-val {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bg-white);
+}
+
+/* === R² PILLS HISTORIAL === */
+.r2-pill {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.r2-pill.bueno {
+    background: var(--green-bg);
+    color: var(--green-text);
+}
+
+.r2-pill.regular {
+    background: var(--amber-bg);
+    color: var(--amber-text);
+}
+
+.estado-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.estado-dot.verde {
+    background: var(--green-dark);
+}
+
+.estado-dot.ambar {
+    background: var(--amber-text);
+}
+
+/* === TABLAS === */
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tabla th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-hint);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 8px 12px;
+    border-bottom: 0.5px solid var(--border);
+}
+
+.tabla td {
+    padding: 10px 12px;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--text-dark);
+}
+
+.tabla tr:last-child td {
+    border-bottom: none;
+}
+
+.tabla-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 2px;
+}
+
+/* === STEP INDICATOR === */
+.steps {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.step-num.hecho {
+    background: var(--green-bg);
+    color: var(--green-text);
+}
+
+.step-num.activo {
+    background: var(--blue-primary);
+    color: var(--bg-white);
+}
+
+.step-num.pendiente {
+    background: var(--bg-surface);
+    color: var(--text-muted);
+}
+
+.step-label {
+    font-size: 12px;
+}
+
+.step-label.hecho {
+    color: var(--green-text);
+}
+
+.step-label.activo {
+    color: var(--blue-primary);
+    font-weight: 700;
+}
+
+.step-label.pendiente {
+    color: var(--text-muted);
+}
+
+.step-linea {
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+    margin: 0 8px;
+}
+
+.step-linea.hecha {
+    background: var(--green-dark);
+}
+
+/* === DROP ZONE === */
+.drop-zone {
+    border: 1.5px dashed var(--border);
+    border-radius: 8px;
+    padding: 40px 24px;
+    text-align: center;
+    background: var(--bg-surface);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+    border-color: var(--blue-mid);
+    background: var(--blue-bg);
+}
+
+.drop-icon {
+    font-size: 32px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.drop-titulo {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.drop-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* === FILE CHIP === */
+.file-chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--green-bg);
+    border: 0.5px solid var(--green-border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-top: 12px;
+}
+
+.file-chip-icon {
+    color: var(--green-dark);
+    font-size: 18px;
+}
+
+.file-chip-nombre {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green-text);
+    flex: 1;
+}
+
+.file-chip-size {
+    font-size: 11px;
+    color: var(--green-dark);
+}
+
+.file-chip-remove {
+    color: var(--green-dark);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+    line-height: 1;
+}
+
+/* === VALIDACION COLUMNAS CSV === */
+.cols-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.col-tag {
+    background: var(--bg-surface);
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'Courier New', monospace;
+    word-break: break-all;
+}
+
+.col-tag.ok {
+    background: var(--green-bg);
+    border-color: var(--green-border);
+    color: var(--green-text);
+}
+
+.col-tag.falta {
+    background: var(--red-bg);
+    border-color: var(--red-border);
+    color: var(--red-text);
+}
+
+.cols-resumen {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+/* === PROGRESS BAR === */
+.progress-wrap {
+    height: 6px;
+    background: var(--bg-surface);
+    border-radius: 3px;
+    margin: 8px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--blue-primary);
+    transition: width 0.4s ease;
+}
+
+.progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.progress-titulo {
+    font-size: 13px;
+    color: var(--text-dark);
+}
+
+.progress-pct {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.progress-detalle {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* === TABLA PREVIEW CSV === */
+.tabla-preview {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    overflow-x: auto;
+    display: block;
+}
+
+.tabla-preview th {
+    background: var(--bg-surface);
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 700;
+    color: var(--text-muted);
+    border-bottom: 0.5px solid var(--border);
+    font-size: 11px;
+    font-family: 'Courier New', monospace;
+    white-space: nowrap;
+}
+
+.tabla-preview td {
+    padding: 7px 10px;
+    border-bottom: 0.5px solid var(--border);
+    color: var(--text-dark);
+    white-space: nowrap;
+}
+
+.tabla-preview tr:last-child td {
+    border-bottom: none;
+}
+
+/* === ESTADOS ASYNC (loading, error, vacío) === */
+.estado-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-top-color: var(--blue-primary);
+    border-radius: 50%;
+    animation: girar 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+.estado-error {
+    background: var(--red-bg);
+    border: 0.5px solid var(--red-border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: var(--red-text);
+    margin-top: 12px;
+}
+
+.estado-vacio {
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* === HISTORIAL DE PREDICCIONES === */
+.historial-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+/* === COMPARATIVA — SELECTOR BARRIOS === */
+.barrios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+    margin-bottom: 16px;
+}
+
+.barrio-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-surface);
+    border: 0.5px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+}
+
+.barrio-check.seleccionado {
+    background: var(--blue-bg);
+    border-color: var(--blue-light);
+    color: var(--blue-primary);
+    font-weight: 700;
+}
+
+.barrio-check input[type="checkbox"] {
+    accent-color: var(--blue-primary);
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+/* === CHART CONTAINERS === */
+.chart-wrap {
+    position: relative;
+    margin-top: 8px;
+}
+
+.chart-umbral-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 4px;
+}
+
+/* === GRID-4 (comparativa inputs) === */
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+/* === PANEL WRAPPERS === */
+.panel-wrap {
+    padding: 28px 49px;
+}
+
+.panel-narrow {
+    max-width: 860px;
+    margin: 0 auto;
+}

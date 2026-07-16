@@ -1,0 +1,124 @@
+/* === VARIABLES === */
+:root {
+    --navy-dark:      #0A0F1E;
+    --navy-mid:       #1E3A5F;
+    --navy-overlay:   rgba(10, 15, 30, 0.71);
+    --blue-primary:   #185FA5;
+    --blue-mid:       #378ADD;
+    --blue-light:     #85B7EB;
+    --blue-xlight:    #B5D4F4;
+    --blue-bg:        #E6F1FB;
+    --text-dark:      #0A0F1E;
+    --text-mid:       #374151;
+    --text-muted:     #6B7280;
+    --text-hint:      #9AA6BE;
+    --text-nav:       #D9DDF9;
+    --border:         #E5E7EB;
+    --bg-white:       #FFFFFF;
+    --bg-surface:     #F8F9FB;
+    --green-bg:       #EAF3DE;
+    --green-text:     #27500A;
+    --green-border:   #97C459;
+    --green-dark:     #3B6D11;
+    --amber-bg:       #FAEEDA;
+    --amber-text:     #633806;
+    --red-bg:         #FCEBEB;
+    --red-text:       #A32D2D;
+    --red-border:     #F09595;
+    --overlay-madrid: rgba(217, 217, 217, 0.79);
+}
+
+/* === RESET === */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-dark);
+    background: var(--bg-surface);
+    min-width: 1280px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+/* === TIPOGRAFIA === */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-dark);
+}
+
+/* === LAYOUT GLOBAL === */
+.app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 28px 49px;
+}
+
+/* === UTILIDADES === */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}

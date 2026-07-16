@@ -1,0 +1,63 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements-backend.txt
+
+      - name: Run tests
+        run: pytest tests/ -v
+
+      - name: R2 quality gate
+        run: |
+          python -c "
+          import json, sys
+          try:
+              with open('models/latest_metrics.json') as f:
+                  r2 = json.load(f).get('test_r2', 0)
+              if r2 < 0.65:
+                  print(f'FAIL: R2 = {r2} < 0.65')
+                  sys.exit(1)
+              print(f'PASS: R2 = {r2} >= 0.65')
+          except FileNotFoundError:
+              print('SKIP: No model metrics found (first deploy)')
+          "
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build backend image
+        run: docker build -f Dockerfile.backend -t madrid-housing-api .
+
+      - name: Health check
+        run: |
+          docker run -d --name api-test -p 8000:8000 madrid-housing-api
+          sleep 5
+          curl --fail http://localhost:8000/health || exit 1
+          docker stop api-test
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Deploy to Render
+        run: curl -s "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
