@@ -7,7 +7,6 @@ data/raw/*.csv
 data/processed/*.parquet
 data/figs/*.png
 
-models/*.pkl
 models/archive/*.pkl
 
 .env
