@@ -4,6 +4,8 @@ Predicts housing sale prices in Madrid using XGBoost with hyperparameter optimiz
 
 **Model performance:** R² = 0.949 | RMSE = €72,729 (on ~94K listings from Idealista)
 
+**Live demo:** [housing-price-predictor-1-ui2l.onrender.com](https://housing-price-predictor-1-ui2l.onrender.com/)
+
 ---
 
 ## Architecture
